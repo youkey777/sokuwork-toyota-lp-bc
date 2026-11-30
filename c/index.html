@@ -42,6 +42,10 @@ a{color:inherit}
 
 /* LINEボタン（参考Cの赤いボタンと同じ厚み・光沢） */
 .cta{text-align:center}
+.cta-ok{list-style:none;display:inline-flex;flex-direction:column;gap:6px;text-align:left;margin:14px auto 0;padding:12px 16px;background:#fff;border:1.5px solid var(--sky2);border-radius:12px}
+.cta-ok li{position:relative;padding-left:24px;font-size:13px;font-weight:700;color:var(--ink);line-height:1.5}
+.cta-ok li::before{content:"";position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:var(--line)}
+.cta-ok li::after{content:"";position:absolute;left:5px;top:6px;width:7px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg)}
 .cta__balloon{position:relative;display:inline-block;background:#fff;border:2px solid var(--line);color:var(--ink);font-size:13px;font-weight:700;border-radius:999px;padding:3px 16px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .cta__balloon b{color:var(--line-d);font-weight:900;font-size:17px;font-family:Montserrat,sans-serif}
 .cta__balloon::after{content:"";position:absolute;left:50%;bottom:-8px;width:11px;height:11px;background:#fff;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
@@ -54,7 +58,7 @@ a{color:inherit}
 
 /* KV */
 .kv{position:relative;background:#14171c;color:#fff;padding:26px 0 22px;overflow:hidden}
-.kv__bg{position:absolute;inset:0;background:url(../img/factory_wide.webp) center/cover;filter:grayscale(.35) brightness(.55)}
+.kv__bg{position:absolute;inset:0;background:url(../img/kv_factory.webp) center/cover;filter:grayscale(.35) brightness(.55)}
 .kv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,16,.35) 0%,rgba(10,12,16,.1) 35%,rgba(10,12,16,.75) 78%,rgba(10,12,16,.9) 100%)}
 .kv > *:not(.kv__bg){position:relative;z-index:2}
 .kv__yuko{position:absolute!important;right:-38px;top:38px;width:250px;z-index:1!important;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 95%);mask-image:linear-gradient(180deg,#000 70%,transparent 95%)}
@@ -194,6 +198,15 @@ a{color:inherit}
 #sim-chart .amt.red{color:var(--red)}
 #sim-chart .amt.sm{font-size:17px}
 #sim-chart .memo{font-size:10px;color:#8a99a8;text-align:right;margin-top:-4px;line-height:1.3}
+#sim-chart .amt .txt{font-family:"Noto Sans JP",sans-serif;font-size:14px;font-weight:700;color:#5b6b7b}
+#sim-chart .xbox{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;border-radius:12px;padding:8px 12px;margin:4px 0 6px;min-height:64px}
+#sim-chart .xbox.got{background:#fff1f0;border:1px solid #f8c9c5}
+#sim-chart .xbox.got .row .k{color:#a2343a}
+#sim-chart .xbox.next{background:var(--sky);border:1px dashed #9fd0ec;text-align:center}
+#sim-chart .xbox .lab{font-size:11px;font-weight:900;color:var(--blue-d);letter-spacing:.04em}
+#sim-chart .xbox .lab b{font-family:Montserrat,sans-serif;font-size:16px;margin:0 .1em}
+#sim-chart .xbox .nx{font-size:12px;font-weight:700;color:#1f2d3d;line-height:1.45}
+#sim-chart .xbox .nx em{font-style:normal;font-family:Montserrat,"Noto Sans JP",sans-serif;font-weight:800;font-size:17px;color:var(--red)}
 #sim-chart .total-row{padding-top:6px;margin-top:auto;border-top:1px dashed #cfe3f0;height:40px;align-items:center}
 #sim-chart .total-row .k{font-size:13px;font-weight:900;color:#1f2d3d}
 #sim-chart .total-row .amt{font-size:26px}
@@ -621,7 +634,7 @@ a{color:inherit}
 
 /* ===== 2026-11-21 最初の画面: 背景をもっと暗く・小さい字を消す・ゆうこりんを大きく（数字の列にぴったり寄せる。顔と体に文字は重ねない） ===== */
 .kv{--k:min(1px,calc(100vw / 390))}
-.kv__bg{filter:grayscale(.25) brightness(.4) saturate(1.1)}
+.kv__bg{filter:grayscale(.1) brightness(.72) saturate(1.05)} /* 2026-11-30 日下部さん⑥「もう少し明るく」。人のいない工場の写真に替えた */
 .kv .cta__note,.kv .kv__fn{display:none}
 .kv{padding-bottom:22px}
 .kv__mid{display:block;position:relative;min-height:calc(346 * var(--k));margin-top:6px}
@@ -669,7 +682,7 @@ a{color:inherit}
 
 <header class="hd">
   <a class="hd__brand" href="#top"><img src="../img/logo.svg" alt="ソクワーク"><span>トヨタ期間従業員</span></a>
-  <a class="hd__btn" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_header"><img src="../img/icon_line.svg" alt="">応募はこちら</a>
+  <a class="hd__btn" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_header"><img src="../img/icon_line.svg" alt="">LINEで相談</a>
 </header>
 
 <main id="top">
@@ -691,13 +704,13 @@ a{color:inherit}
       <p class="kv__pro2"><small>2021〜25年度の正社員登用</small><b>1,132</b>名！</p>
     </div>
     <figure class="kv__photo">
-      <div class="kv__yuko"><img src="../img/yuko_point.webp" alt="タレント 小倉優子さん" width="700" height="861" fetchpriority="high"></div>
-      <figcaption class="kv__talent">タレント<b>小倉優子さん</b></figcaption>
+      <div class="kv__yuko"><img src="../img/yuko_point.webp" alt="ソクワーク アンバサダー 小倉優子さん" width="700" height="861" fetchpriority="high"></div>
+      <figcaption class="kv__talent">ソクワーク アンバサダー<b>小倉優子さん</b></figcaption>
     </figure>
   </div>
   <div class="cta">
     <p class="cta__balloon">公式LINE友だち <b>70,000</b>人突破！</p>
-    <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_kv"><img src="../img/icon_line.svg" alt=""><span>LINEで応募する<small>面接対策つき・ずっと無料</small></span></a>
+    <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_kv"><img src="../img/icon_line.svg" alt=""><span>LINEで無料相談する<small>まだ応募を決めていなくてもOK</small></span></a>
     <p class="cta__note">応募も面接の準備も、ソクワークがいっしょに進めます</p>
   </div>
   <p class="kv__fn">※年収例はトヨタ公式の例で、1年目だけの手当と残業代を含みます。祝い金は期間限定で、受け取りには条件があります。部屋のタイプは配属される寮で変わります。</p>
@@ -723,7 +736,8 @@ a{color:inherit}
     </div>
     <div class="cta cta-pad">
       <p class="cta__balloon">公式LINE友だち <b>70,000</b>人突破！</p>
-      <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_solve"><img src="../img/icon_line.svg" alt=""><span>LINEで応募する<small>面接対策つき・ずっと無料</small></span></a>
+      <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_solve"><img src="../img/icon_line.svg" alt=""><span>LINEで無料相談する<small>まだ応募を決めていなくてもOK</small></span></a>
+      <ul class="cta-ok"><li>まだ応募を決めていなくてもOK</li><li>履歴書がなくても相談できます</li><li>自分が応募できるか確認するだけでもOK</li><li>相談から入社後のサポートまで、すべて無料</li></ul>
     </div>
   </div>
 </section>
@@ -795,7 +809,7 @@ a{color:inherit}
 
   <div class="cta" style="margin-top:30px;padding:0 var(--pad)">
     <p class="cta__balloon">公式LINE友だち <b>70,000</b>人突破！</p>
-    <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_p1"><img src="../img/icon_line.svg" alt=""><span>LINEで応募する<small>面接対策つき・ずっと無料</small></span></a>
+    <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_p1"><img src="../img/icon_line.svg" alt=""><span>LINEで無料相談する<small>まだ応募を決めていなくてもOK</small></span></a>
   </div>
 </section>
 
@@ -836,8 +850,8 @@ a{color:inherit}
       <div class="fc__view">
         <img class="on" src="../img/dorm_bath.webp" alt="寮の大浴場" data-cap="広い湯船の大浴場。仕事のあとは足をのばして一日の疲れをとれます。" loading="lazy">
         <img src="../img/dorm_bath.webp" alt="寮の浴室" style="object-position:100% 50%" data-cap="サウナまでそろっている寮もあります。" loading="lazy">
-        <img src="../img/shokudo.webp" alt="寮の食堂" data-cap="温かいごはんが食べられる食堂があります。" loading="lazy">
-        <img src="../img/c_shokudo_zoom.webp" alt="食堂のカウンターに並ぶ料理" data-cap="食堂のメニューはふつうの値段の半分で食べられます。" loading="lazy">
+        <img src="../img/shokudo.webp" alt="寮の食堂" data-cap="温かいごはんが食べられる食堂があります。トヨタの社割（社員割引）が使えます。" loading="lazy">
+        <img src="../img/c_shokudo_zoom.webp" alt="食堂のカウンターに並ぶ料理" data-cap="社割が使えるので、食堂のメニューはふつうの値段の半分で食べられます。" loading="lazy">
         <img src="../img/dorm_room2.webp" alt="寮の個室" style="object-position:0 50%" data-cap="洗濯はコインランドリーや洗濯コーナー（一部は有料）で。台数も多めです。" loading="lazy">
       </div>
       <button class="fc__btn fc__btn--p" type="button" aria-label="前の写真"></button>
@@ -852,11 +866,13 @@ a{color:inherit}
     <li>家賃・水道・電気ガスは0円</li>
     <li>ベッド・テレビ・冷蔵庫つき</li>
     <li>工場へは会社のバスか徒歩</li>
+    <li>食堂はトヨタの社割で半額</li>
   </ul>
   <p class="note" style="margin:10px var(--pad) 0">※個室か相部屋か、どんな設備があるかは、配属される寮によって変わります。</p>
   <div class="cta" style="margin-top:28px;padding:0 var(--pad)">
     <p class="cta__balloon">公式LINE友だち <b>70,000</b>人突破！</p>
-    <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_dorm"><img src="../img/icon_line.svg" alt=""><span>LINEで応募する<small>面接対策つき・ずっと無料</small></span></a>
+    <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_dorm"><img src="../img/icon_line.svg" alt=""><span>LINEで無料相談する<small>まだ応募を決めていなくてもOK</small></span></a>
+    <ul class="cta-ok"><li>まだ応募を決めていなくてもOK</li><li>履歴書がなくても相談できます</li><li>自分が応募できるか確認するだけでもOK</li><li>相談から入社後のサポートまで、すべて無料</li></ul>
   </div>
 </section>
 
@@ -891,7 +907,7 @@ a{color:inherit}
   </div>
   <div class="cta" style="margin-top:28px;padding:0 var(--pad)">
     <p class="cta__balloon">公式LINE友だち <b>70,000</b>人突破！</p>
-    <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_p3"><img src="../img/icon_line.svg" alt=""><span>LINEで応募する<small>面接対策つき・ずっと無料</small></span></a>
+    <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_p3"><img src="../img/icon_line.svg" alt=""><span>LINEで無料相談する<small>まだ応募を決めていなくてもOK</small></span></a>
   </div>
 </section>
 
@@ -931,7 +947,7 @@ a{color:inherit}
       <img src="../img/yuko_interview.webp" alt="面接対策もプロがサポートすると伝える小倉優子さん" loading="lazy">
       <div class="cta">
         <p class="cta__balloon">公式LINE友だち <b>70,000</b>人突破！</p>
-        <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_story"><img src="../img/icon_line.svg" alt=""><span>面接対策つきで応募<small>サポートはすべて無料</small></span></a>
+        <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_story"><img src="../img/icon_line.svg" alt=""><span>LINEで無料相談する<small>面接対策もすべて無料</small></span></a>
       </div>
     </div>
   </div>
@@ -942,10 +958,10 @@ a{color:inherit}
   <div class="wrap">
     <div class="ttl"><span class="en">FLOW</span><small>はじめての転職でも迷わない</small><h2>応募から入社まで</h2></div>
     <p class="flow__lead">ソクワークは工場のお仕事にくわしい転職サービスです。トヨタ期間従業員に応募した方にも、費用をいただかずにていねいに付き添います。「確実に受かりたい」「不安なく入社したい」という方は、ぜひ頼ってください。</p>
-    <img class="flow__yuko" src="../img/yuko_desk.webp" alt="タレント 小倉優子さん" loading="lazy">
+    <img class="flow__yuko" src="../img/yuko_desk.webp" alt="ソクワーク アンバサダー 小倉優子さん" loading="lazy">
     <div class="fs"><h3><span>01</span>応募する</h3>
       <div class="fs__b"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#DB0819"/><rect x="10" y="6" width="12" height="20" rx="2.5" fill="#fff"/><path d="M13 16l2.5 2.5L20 13" fill="none" stroke="#DB0819" stroke-width="2.4"/></svg><p>公式LINEを友だち追加すれば、その場で応募できます。</p></div>
-      <div class="cta"><p class="cta__balloon">公式LINE友だち <b>70,000</b>人突破！</p><a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_flow"><img src="../img/icon_line.svg" alt=""><span>LINEで応募する<small>ここからスタート</small></span></a></div>
+      <div class="cta"><p class="cta__balloon">公式LINE友だち <b>70,000</b>人突破！</p><a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_flow"><img src="../img/icon_line.svg" alt=""><span>LINEで無料相談する<small>ここからスタート</small></span></a></div>
     </div>
     <div class="fs"><h3><span>02</span>面接の日程を決める</h3>
       <div class="fs__b"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#DB0819"/><path d="M10 9c2-1 4 3 3 5l-1 1c1 2 3 4 5 5l1-1c2-1 6 1 5 3-1 2-3 3-5 2-5-2-9-6-11-11-1-2 1-4 3-4z" fill="#fff"/></svg><p>ソクワークのキャリアアドバイザーから、面接の日にちを決めるご連絡をします（受付は10時〜19時）。</p></div>
@@ -969,7 +985,7 @@ a{color:inherit}
     <img class="flow__trust" src="../img/soku_trust2.webp" alt="許可を持つ正規の事業者であることを伝える小倉優子さん" loading="lazy">
     <div class="cta" style="margin-top:30px">
       <p class="cta__balloon">公式LINE友だち <b>70,000</b>人突破！</p>
-      <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_flow2"><img src="../img/icon_line.svg" alt=""><span>LINEで応募する<small>面接対策つき・ずっと無料</small></span></a>
+      <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_flow2"><img src="../img/icon_line.svg" alt=""><span>LINEで無料相談する<small>まだ応募を決めていなくてもOK</small></span></a>
     </div>
   </div>
 </section>
@@ -987,7 +1003,7 @@ a{color:inherit}
     <div class="v"><figure><img src="../img/avatar_20a.webp" alt="" loading="lazy">20代・男性</figure><div class="say">最初から正社員をめざして入りました。<em>1年働くと登用試験を受けられる</em>ので、目標に向かって働けています。</div></div>
     <div class="cta" style="margin-top:34px">
       <p class="cta__balloon">公式LINE友だち <b>70,000</b>人突破！</p>
-      <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_voice"><img src="../img/icon_line.svg" alt=""><span>LINEで応募する<small>面接対策つき・ずっと無料</small></span></a>
+      <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_voice"><img src="../img/icon_line.svg" alt=""><span>LINEで無料相談する<small>まだ応募を決めていなくてもOK</small></span></a>
     </div>
   </div>
 </section>
@@ -1039,7 +1055,7 @@ a{color:inherit}
   </div>
 
   <div class="rq"><h3>待遇・福利厚生</h3>
-    <ul class="dot"><li>社会保険はすべて加入</li><li>社員食堂はふつうの値段の半分で利用できる</li><li>寮から工場までは会社のバスか徒歩</li><li>寮あり（個室が中心）</li><li>寮費・水道光熱費は無料、ふとんも無料で借りられる</li><li>作業着・帽子・安全靴は無料で貸し出し</li><li>契約満了後の再就職を支援する制度</li><li>正社員になれる登用制度</li></ul>
+    <ul class="dot"><li>社会保険はすべて加入</li><li>社員食堂は社割（社員割引）で、ふつうの値段の半分で利用できる</li><li>寮から工場までは会社のバスか徒歩</li><li>寮あり（個室が中心）</li><li>寮費・水道光熱費は無料、ふとんも無料で借りられる</li><li>作業着・帽子・安全靴は無料で貸し出し</li><li>契約満了後の再就職を支援する制度</li><li>正社員になれる登用制度</li></ul>
   </div>
 
   <div class="rq"><h3>勤務時間</h3>
@@ -1070,7 +1086,7 @@ a{color:inherit}
 
   <div class="cta" style="padding:10px var(--pad) 0">
     <p class="cta__balloon">公式LINE友だち <b>70,000</b>人突破！</p>
-    <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_req"><img src="../img/icon_line.svg" alt=""><span>LINEで応募する<small>面接対策つき・ずっと無料</small></span></a>
+    <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_req"><img src="../img/icon_line.svg" alt=""><span>LINEで無料相談する<small>まだ応募を決めていなくてもOK</small></span></a>
   </div>
 </section>
 
@@ -1094,17 +1110,17 @@ a{color:inherit}
 <!-- 応募 -->
 <section class="apply" id="apply">
   <small>3ステップでかんたん</small>
-  <h2>いますぐLINEで応募<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 25l7 7 14-15" fill="none" stroke="currentColor" stroke-width="5"/></svg></h2>
+  <h2>まずはLINEで無料相談<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="4"/><path d="M14 25l7 7 14-15" fill="none" stroke="currentColor" stroke-width="5"/></svg></h2>
   <ul class="apply__pts">
     <li>公式LINEを友だち追加</li>
-    <li>トーク画面から応募</li>
+    <li>トーク画面から相談・応募</li>
     <li>面接対策・入社準備まで無料で伴走</li>
   </ul>
-  <div class="last__photo"><img src="../img/yuko_full.webp" alt="タレント 小倉優子さん" loading="lazy"></div>
+  <div class="last__photo"><img src="../img/yuko_full.webp" alt="ソクワーク アンバサダー 小倉優子さん" loading="lazy"></div>
   <div class="cta">
     <p class="cta__balloon">公式LINE友だち <b>70,000</b>人突破！</p>
-    <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_last"><img src="../img/icon_line.svg" alt=""><span>LINEで応募する<small>面接対策つき・ずっと無料</small></span></a>
-    <p class="cta__note">応募は無料｜面接は早ければ3日後・家からオンラインで</p>
+    <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_last"><img src="../img/icon_line.svg" alt=""><span>LINEで無料相談する<small>まだ応募を決めていなくてもOK</small></span></a>
+    <ul class="cta-ok"><li>まだ応募を決めていなくてもOK</li><li>履歴書がなくても相談できます</li><li>自分が応募できるか確認するだけでもOK</li><li>相談から入社後のサポートまで、すべて無料</li></ul>
   </div>
 </section>
 
@@ -1124,8 +1140,8 @@ a{color:inherit}
 </footer>
 
 <div class="fix" id="fix">
-  <span class="fix__b">公式LINE友だち <b>70,000</b>人突破！面接対策も無料</span>
-  <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_fixed"><img src="../img/icon_line.svg" alt="">公式LINEで応募する</a>
+  <span class="fix__b">公式LINE友だち <b>70,000</b>人突破！相談だけでもOK</span>
+  <a class="btn-line" href="https://liff.sokuwork.com/sokuwork-toyota/open_line.html" target="_blank" rel="noopener" data-cta="c_fixed"><img src="../img/icon_line.svg" alt="">LINEで無料相談する</a>
 </div>
 
 </div>
@@ -1169,7 +1185,7 @@ document.querySelectorAll('[data-fc]').forEach(function(fc){
 (function(){
   var range = { k:'月収', v:294280, to:327730, memo:'※1〜4月分のお給料／19〜22日出勤' };
   var months = [
-    { items:[{ k:'赴任手当', v:30000, cls:'red', memo:'※入社のおよそ2週間後に振込' }] },
+    { items:[{ k:'月収', v:0, txt:'翌月に支払い', memo:'※入社月に働いた分は、翌月のお給料日に' }, { k:'赴任手当', v:30000, cls:'red', memo:'※入社のおよそ2週間後に振込' }] },
     { items:[{ k:'月収', v:238530, memo:'※6月分のお給料／14日出勤' }] },
     { pill:'特別手当つき', items:[{ k:'月収', v:316580, memo:'※7月分のお給料／21日出勤' }, { k:'入社時特別手当', v:400000, cls:'red' }] },
     { items:[{ k:'月収', v:338880, memo:'※8月分のお給料／23日出勤' }] },
@@ -1213,13 +1229,25 @@ document.querySelectorAll('[data-fc]').forEach(function(fc){
     t.addEventListener('click',function(){goTo(cardOfMonth(i))});
     axis.appendChild(t); ticks.push(t);
   });
+  var row=function(it){ return '<div class="row"><span class="k">'+it.k+'</span><span class="amt sm '+(it.cls||'')+'">'+(it.txt?'<span class="txt">'+it.txt+'</span>':fmt(it.v))+(it.to?'<span class="sep">〜</span>'+fmt(it.to):'')+'</span></div>'+(it.memo?'<p class="memo">'+it.memo+'</p>':''); };
+  var nextBox=function(last){
+    for(var j=last+1;j<months.length;j++){ if(months[j].bonus){
+      var n=months[j].items.filter(function(it){return it.cls});
+      var name=n.length>1 ? n[0].k.replace(/特別手当$/,'の手当')+'など' : n[0].k;
+      return '<div class="xbox next"><p class="lab">次の手当まで あと<b>'+(j-last)+'</b>ヶ月</p><p class="nx">'+monthName(j)+'に'+name+'<br><em>'+fmt(months[j].extra)+'</em></p></div>';
+    } }
+    return '';
+  };
   groups.forEach(function(g){
     var m=months[g[0]], isRange=!!m.items[0].to;
     var c=document.createElement('article');
     c.className='card'+(m.bonus?' bonus':'');
     c.innerHTML='<div class="card-head"><span class="when">内訳</span>'+(m.pill?'<span class="pill">'+m.pill+'</span>':'')+'</div>'
       +'<div class="card-body">'
-      + m.items.map(function(it){ return '<div class="row"><span class="k">'+it.k+'</span><span class="amt sm '+(it.cls||'')+'">'+fmt(it.v)+(it.to?'<span class="sep">〜</span>'+fmt(it.to):'')+'</span></div>'+(it.memo?'<p class="memo">'+it.memo+'</p>':''); }).join('')
+      + m.items.filter(function(it){return !it.cls}).map(row).join('')
+      + (m.bonus
+          ? '<div class="xbox got">'+m.items.filter(function(it){return it.cls}).map(row).join('')+'</div>'
+          : nextBox(g[g.length-1]))
       +'<div class="row total-row"><span class="k">合計</span><span class="amt'+(isRange?' range':'')+'">'+fmt(m.total)+(isRange?'<span class="sep">〜</span>'+fmt(m.items[0].to):'')+'</span></div>'
       +'</div>';
     track.appendChild(c); cards.push(c);
